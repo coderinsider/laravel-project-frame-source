@@ -2,6 +2,8 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head } from '@inertiajs/react';
 import { useState } from 'react';
 import { NavigationLeft } from '@/Layouts/NavigationLeft';
+import { FaToggleOn } from "react-icons/fa";
+import { FaToggleOff } from "react-icons/fa";
 export default function Dashboard() {
     const [sidebarOpen, setSideBarOpen] = useState(true);
     return (
@@ -18,34 +20,13 @@ export default function Dashboard() {
                         sidebarStatus={sidebarOpen}
                         activeBar="dashboard"
                     />
-                    {/* {sidebarOpen &&
-                    <aside
-                        className="fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-800 shadow-lg z-20 transition-transform transform md:translate-x-0"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:leave="transition ease-in duration-300"
-                        x-transition:leave-start="translate-x-0"
-                        x-transition:leave-end="-translate-x-full"
-                        x-transition:enter-start="-translate-x-full"
-                        x-transition:enter-end="translate-x-0"
-                    >
-                        <div className="p-4">
-                            <h2 className="text-2xl font-bold mb-6">⚙️ Admin</h2>
-                            <nav className="space-y-4">
-                                <a href="#" className="flex items-center gap-2 hover:text-blue-500"><span>🏠</span> Dashboard</a>
-                                <a href="#" className="flex items-center gap-2 hover:text-blue-500"><span>👥</span> Users</a>
-                                <a href="#" className="flex items-center gap-2 hover:text-blue-500"><span>📊</span> Reports</a>
-                                <a href="#" className="flex items-center gap-2 hover:text-blue-500"><span>⚙️</span> Settings</a>
-                            </nav>
-                        </div>
-                    </aside>    
-                    } */}
-                    {/* <!-- Topbar --> */}
-  <header className="fixed w-full h-16 bg-white dark:bg-gray-800 shadow flex items-center justify-between px-6 z-10 transition-all" className={sidebarOpen ? 'md:ml-64' : 'md:ml-0'}>
+
+  <header className={`fixed w-full h-16 bg-white dark:bg-gray-800 shadow flex items-center justify-between px-6 z-10 transition-all ${sidebarOpen ? 'md:ml-64' : 'md:ml-0'}`}>
     <div className="flex items-center gap-4">
       <button 
       onClick={() => setSideBarOpen(!sidebarOpen)}
         className="text-xl p-2 rounded bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600">
-        { sidebarOpen ? 'Hide' : 'Show'}
+        { !sidebarOpen ? <FaToggleOn /> : <FaToggleOff />}
       </button>
       <h1 className="text-xl font-semibold">Dashboard</h1>
     </div>
