@@ -22,6 +22,7 @@ export default function Register() {
     };
 
     return (
+        <div className='min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white'>
         <GuestLayout>
             <Head title="Register" />
 
@@ -116,5 +117,7 @@ export default function Register() {
                 </div>
             </form>
         </GuestLayout>
+        </div>
+
     );
 }

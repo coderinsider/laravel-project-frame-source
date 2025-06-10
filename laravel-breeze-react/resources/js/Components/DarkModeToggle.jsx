@@ -7,6 +7,7 @@ export default function DarkModeToggle() {
   );
 
   useEffect(() => {
+    const root = document.documentElement;
     if (dark) {
       document.documentElement.classList.add('dark');
       localStorage.theme = 'dark';
