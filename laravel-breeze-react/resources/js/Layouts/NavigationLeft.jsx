@@ -21,12 +21,18 @@ export const NavigationLeft = ({sidebarStatus, activeBar})  => {
                     >
                         <span>👥</span> Users
                     </a>
-                    <a href="#" 
-
-                        className="flex items-center gap-2 hover:text-blue-500"><span>📊</span> Reports</a>
-                    <a href="#" 
-
-                        className="flex items-center gap-2 hover:text-blue-500"><span>⚙️</span> Settings</a>
+                    <a 
+                        href="#" 
+                        className="flex items-center gap-2 hover:text-blue-500"
+                    >
+                        <span>📊</span> Reports
+                    </a>
+                    <a 
+                        href="#" 
+                        className="flex items-center gap-2 hover:text-blue-500"
+                    >  
+                        <span>⚙️</span> Settings
+                    </a>
                 </nav>
             </div>
         </aside>    
