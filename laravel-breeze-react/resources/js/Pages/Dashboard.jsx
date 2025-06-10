@@ -25,40 +25,38 @@ export default function Dashboard() {
                         getSideBarActive={setSideBarOpen}
                     />
                     {/* <!-- Main Content --> */}
-  <main className={sidebarOpen ? "md:ml-64 pt-20 p-6 transition-all" : "md:ml-0 pt-20 p-6 transition-all"}>
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-      <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
-        <h3 className="text-sm uppercase text-gray-500">Total Users</h3>
-        <p className="text-3xl font-bold mt-2">1,204</p>
-      </div>
-      <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
-        <h3 className="text-sm uppercase text-gray-500">Revenue</h3>
-        <p className="text-3xl font-bold mt-2">$23,409</p>
-      </div>
-      <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
-        <h3 className="text-sm uppercase text-gray-500">New Orders</h3>
-        <p className="text-3xl font-bold mt-2">152</p>
-      </div>
-      <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
-        <h3 className="text-sm uppercase text-gray-500">Visitors</h3>
-        <p className="text-3xl font-bold mt-2">8,901</p>
-      </div>
-    </div>
+                    <main className={sidebarOpen ? "md:ml-64 pt-20 p-6 transition-all" : "md:ml-0 pt-20 p-6 transition-all"}>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
+                                <h3 className="text-sm uppercase text-gray-500">Total Users</h3>
+                                <p className="text-3xl font-bold mt-2">1,204</p>
+                            </div>
+                            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
+                                <h3 className="text-sm uppercase text-gray-500">Revenue</h3>
+                                <p className="text-3xl font-bold mt-2">$23,409</p>
+                            </div>
+                            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
+                                <h3 className="text-sm uppercase text-gray-500">New Orders</h3>
+                                <p className="text-3xl font-bold mt-2">152</p>
+                            </div>
+                            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
+                                <h3 className="text-sm uppercase text-gray-500">Visitors</h3>
+                                <p className="text-3xl font-bold mt-2">8,901</p>
+                            </div>
+                        </div>
 
-    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-      <h2 className="text-xl font-bold mb-4">Recent Activity</h2>
-      <ul className="space-y-2">
-        <li>✅ User John created a new account</li>
-        <li>📦 Order #1234 was completed</li>
-        <li>🔒 Admin changed system settings</li>
-      </ul>
-    </div>
-  </main>               
+                        <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+                            <h2 className="text-xl font-bold mb-4">Recent Activity</h2>
+                            <ul className="space-y-2">
+                                <li>✅ User John created a new account</li>
+                                <li>📦 Order #1234 was completed</li>
+                                <li>🔒 Admin changed system settings</li>
+                            </ul>
+                        </div>
+                    </main>               
                 </section>
             </main>
-
         </>
-        
     );
     // return (
     //     <AuthenticatedLayout
