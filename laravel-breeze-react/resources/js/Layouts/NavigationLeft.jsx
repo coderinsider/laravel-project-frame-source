@@ -1,3 +1,6 @@
+import { FaHome, FaUsers } from "react-icons/fa";
+import { IoSettings } from "react-icons/io5";
+import { TbReportSearch } from "react-icons/tb";
 export const NavigationLeft = ({sidebarStatus, activeBar})  => {
     if(!sidebarStatus) return null;
     console.log(activeBar);
@@ -13,25 +16,25 @@ export const NavigationLeft = ({sidebarStatus, activeBar})  => {
                         href="#" 
                         className={`flex items-center gap-2 hover:text-blue-500 ${(activeBar === 'dashboard') ? 'activeNavigate' : ''} `}
                     >
-                        <span>🏠</span> Dashboard
+                        <span><FaHome /></span> Dashboard
                     </a>
                     <a 
                         href="#" 
                         className={`flex items-center gap-2 hover:text-blue-500 ${(activeBar === 'users') ? 'activeNavigate' : ''} `}
                     >
-                        <span>👥</span> Users
+                        <span><FaUsers /></span> Users
                     </a>
                     <a 
                         href="#" 
                         className={`flex items-center gap-2 hover:text-blue-500 ${(activeBar === 'reports') ? 'activeNavigate' : ''} `}
                     >
-                        <span>📊</span> Reports
+                        <span><TbReportSearch /></span> Reports
                     </a>
                     <a 
                         href="#" 
                         className={`flex items-center gap-2 hover:text-blue-500 ${(activeBar === 'settings') ? 'activeNavigate' : ''} `}
                     >  
-                        <span>⚙️</span> Settings
+                        <span><IoSettings /></span> Settings
                     </a>
                 </nav>
             </div>
