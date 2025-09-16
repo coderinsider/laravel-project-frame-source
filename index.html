@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body 
+  x-data="{ darkMode: false, sidebarOpen: true }"
+  x-init="
+    darkMode = localStorage.theme === 'dark';
+    document.documentElement.classList.toggle('dark', darkMode);
+    $watch('darkMode', val => {
+      document.documentElement.classList.toggle('dark', val);
+      localStorage.theme = val ? 'dark' : 'light';
+    });
+  "
+  class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300"
+>
+
+  <!-- Sidebar -->
+  <aside 
+    x-show="sidebarOpen"
+    class="fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-800 shadow-lg z-20 transition-transform transform md:translate-x-0"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:leave="transition ease-in duration-300"
+    x-transition:leave-start="translate-x-0"
+    x-transition:leave-end="-translate-x-full"
+    x-transition:enter-start="-translate-x-full"
+    x-transition:enter-end="translate-x-0"
+  >
+    <div class="p-4">
+      <h2 class="text-2xl font-bold mb-6">⚙️ Admin</h2>
+      <nav class="space-y-4">
+        <a href="#" class="flex items-center gap-2 hover:text-blue-500"><span>🏠</span> Dashboard</a>
+        <a href="#" class="flex items-center gap-2 hover:text-blue-500"><span>👥</span> Users</a>
+        <a href="#" class="flex items-center gap-2 hover:text-blue-500"><span>📊</span> Reports</a>
+        <a href="#" class="flex items-center gap-2 hover:text-blue-500"><span>⚙️</span> Settings</a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="fixed w-full h-16 bg-white dark:bg-gray-800 shadow flex items-center justify-between px-6 z-10 transition-all" :class="sidebarOpen ? 'md:ml-64' : 'md:ml-0'">
+    <div class="flex items-center gap-4">
+      <button @click="sidebarOpen = !sidebarOpen" class="text-xl p-2 rounded bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600">
+        ☰
+      </button>
+      <h1 class="text-xl font-semibold">Dashboard</h1>
+    </div>
+    <div class="flex items-center gap-4">
+      <button @click="darkMode = !darkMode" class="bg-gray-200 dark:bg-gray-700 p-2 rounded">
+        <span x-show="!darkMode">☀️</span>
+        <span x-show="darkMode">🌙</span>
+      </button>
+      <img src="https://i.pravatar.cc/30" alt="Profile" class="rounded-full w-8 h-8" />
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main :class="sidebarOpen ? 'md:ml-64' : 'md:ml-0'" class="pt-20 p-6 transition-all">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
+        <h3 class="text-sm uppercase text-gray-500">Total Users</h3>
+        <p class="text-3xl font-bold mt-2">1,204</p>
+      </div>
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
+        <h3 class="text-sm uppercase text-gray-500">Revenue</h3>
+        <p class="text-3xl font-bold mt-2">$23,409</p>
+      </div>
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
+        <h3 class="text-sm uppercase text-gray-500">New Orders</h3>
+        <p class="text-3xl font-bold mt-2">152</p>
+      </div>
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-lg transition">
+        <h3 class="text-sm uppercase text-gray-500">Visitors</h3>
+        <p class="text-3xl font-bold mt-2">8,901</p>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+      <h2 class="text-xl font-bold mb-4">Recent Activity</h2>
+      <ul class="space-y-2">
+        <li>✅ User John created a new account</li>
+        <li>📦 Order #1234 was completed</li>
+        <li>🔒 Admin changed system settings</li>
+      </ul>
+    </div>
+  </main>
+
+</body>
+</html>
